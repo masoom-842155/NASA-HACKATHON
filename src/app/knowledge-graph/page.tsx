@@ -108,7 +108,7 @@ export default function KnowledgeGraph() {
             transition={{ delay: 0.2 }}
             className="lg:col-span-3"
           >
-            <div className="glass-card p-6 rounded-xl h-[600px] relative overflow-hidden">
+            <div className="glass-card-enhanced p-6 rounded-xl h-[600px] relative overflow-hidden custom-scrollbar">
               <svg
                 width="100%"
                 height="100%"
@@ -195,8 +195,8 @@ export default function KnowledgeGraph() {
             className="space-y-6"
           >
             {/* Legend */}
-            <div className="glass-card p-6 rounded-xl">
-              <h2 className="font-orbitron text-lg font-bold mb-4">Legend</h2>
+            <div className="glass-card-enhanced p-6 rounded-xl hover-lift">
+              <h2 className="font-orbitron text-lg font-bold mb-4 gradient-text">Legend</h2>
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
                   <div className="w-4 h-4 bg-nasa-blue rounded-full"></div>
@@ -222,9 +222,9 @@ export default function KnowledgeGraph() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="glass-card p-6 rounded-xl"
+                className="glass-card-enhanced p-6 rounded-xl hover-lift"
               >
-                <h2 className="font-orbitron text-lg font-bold mb-4">Selected Node</h2>
+                <h2 className="font-orbitron text-lg font-bold mb-4 gradient-text">Selected Node</h2>
                 <div className="space-y-3">
                   <div>
                     <div className="text-sm font-medium">{selectedNode.label}</div>
@@ -238,8 +238,8 @@ export default function KnowledgeGraph() {
             )}
 
             {/* Graph Stats */}
-            <div className="glass-card p-6 rounded-xl">
-              <h2 className="font-orbitron text-lg font-bold mb-4">Graph Statistics</h2>
+            <div className="glass-card-enhanced p-6 rounded-xl hover-lift">
+              <h2 className="font-orbitron text-lg font-bold mb-4 gradient-text">Graph Statistics</h2>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span>Publications:</span>

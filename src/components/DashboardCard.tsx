@@ -22,14 +22,17 @@ interface DashboardCardProps {
 export default function DashboardCard({ publication, onClick }: DashboardCardProps) {
   return (
     <motion.div
-      whileHover={{ scale: 1.02, y: -2 }}
+      whileHover={{ scale: 1.02, y: -8, rotateX: 2 }}
       whileTap={{ scale: 0.98 }}
       onClick={onClick}
-      className="glass-card p-6 rounded-xl cursor-pointer group hover:nasa-glow transition-all duration-300"
+      className="glass-card-enhanced p-6 rounded-xl cursor-pointer group hover-lift hover-glow transition-all duration-300"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
     >
       <div className="flex justify-between items-start mb-4">
         <div className="flex-1">
-          <h3 className="font-orbitron text-xl font-bold mb-2 group-hover:text-nasa-blue transition-colors">
+          <h3 className="font-orbitron text-xl font-bold mb-2 group-hover:gradient-text-nasa transition-all duration-300">
             {publication.title}
           </h3>
           <div className="flex items-center gap-4 text-sm text-gray-400 mb-3">
@@ -44,8 +47,8 @@ export default function DashboardCard({ publication, onClick }: DashboardCardPro
           </div>
         </div>
         <motion.div
-          whileHover={{ x: 4 }}
-          className="text-nasa-blue opacity-0 group-hover:opacity-100 transition-opacity"
+          whileHover={{ x: 4, rotate: 5 }}
+          className="text-nasa-blue opacity-0 group-hover:opacity-100 transition-all duration-300"
         >
           <ArrowRight className="w-5 h-5" />
         </motion.div>

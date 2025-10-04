@@ -2,9 +2,12 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { Rocket, Brain, Database, Zap } from 'lucide-react';
+import { Rocket, Brain, Database, Zap, User, Shield } from 'lucide-react';
+import { useUser } from '@clerk/nextjs';
 
 export default function Home() {
+  const { isSignedIn, user } = useUser();
+
   return (
     <div className="relative min-h-screen flex flex-col">
       {/* Hero Section */}
@@ -30,11 +33,23 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="font-orbitron text-5xl md:text-7xl font-bold mb-6 leading-tight"
           >
-            <span className="bg-gradient-to-r from-white via-blue-200 to-nasa-blue bg-clip-text text-transparent">
+            <motion.span 
+              className="gradient-text-nasa"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1, delay: 0.4 }}
+            >
               AI Bioscience
-            </span>
+            </motion.span>
             <br />
-            <span className="text-plasma-orange">Explorer</span>
+            <motion.span 
+              className="text-plasma-orange"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+            >
+              Explorer
+            </motion.span>
           </motion.h1>
 
           {/* Tagline */}
@@ -44,9 +59,19 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto font-exo"
           >
-            Unlocking Space Biology Data for Human Exploration
-            <br />
-            <span className="text-lg text-gray-400">Powered by Gemini AI</span>
+            {isSignedIn ? (
+              <>
+                Welcome back, <span className="text-nasa-blue font-medium">{user?.firstName || 'Astronaut'}</span>!
+                <br />
+                <span className="text-lg text-gray-400">Ready to explore the cosmos of bioscience data?</span>
+              </>
+            ) : (
+              <>
+                Unlocking Space Biology Data for Human Exploration
+                <br />
+                <span className="text-lg text-gray-400">Powered by Gemini AI</span>
+              </>
+            )}
           </motion.p>
 
           {/* CTA Buttons */}
@@ -56,14 +81,29 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.6 }}
             className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16"
           >
-            <Link href="/dashboard" className="nasa-button group">
-              <Database className="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform" />
-              Explore Publications
-            </Link>
-            <Link href="/knowledge-graph" className="nasa-button-secondary group">
-              <Brain className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
-              Knowledge Graph
-            </Link>
+            {isSignedIn ? (
+              <>
+                <Link href="/dashboard" className="nasa-button group">
+                  <Database className="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform" />
+                  Explore Publications
+                </Link>
+                <Link href="/knowledge-graph" className="nasa-button-secondary group">
+                  <Brain className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
+                  Knowledge Graph
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link href="/sign-up" className="nasa-button group flex gap-2">
+                  <User className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
+                  Join Mission
+                </Link>
+                <Link href="/sign-in" className="nasa-button-secondary group flex gap-2">
+                  <Shield className="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform" />
+                  Sign In
+                </Link>
+              </>
+            )}
           </motion.div>
 
           {/* Features Grid */}
@@ -73,29 +113,56 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.8 }}
             className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto"
           >
-            <div className="glass-card p-6 rounded-xl hover:scale-105 transition-transform duration-300">
-              <Brain className="w-12 h-12 text-nasa-blue mx-auto mb-4" />
-              <h3 className="font-orbitron text-xl font-bold mb-2">AI Summarization</h3>
+            <motion.div 
+              className="glass-card-enhanced p-6 rounded-xl hover-lift hover-glow transition-all duration-300"
+              whileHover={{ scale: 1.05, rotateY: 5 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <motion.div
+                whileHover={{ rotate: 360 }}
+                transition={{ duration: 0.6 }}
+              >
+                <Brain className="w-12 h-12 text-nasa-blue mx-auto mb-4" />
+              </motion.div>
+              <h3 className="font-orbitron text-xl font-bold mb-2 gradient-text">AI Summarization</h3>
               <p className="text-gray-300 text-sm">
                 Gemini AI analyzes NASA bioscience research and provides intelligent summaries
               </p>
-            </div>
+            </motion.div>
 
-            <div className="glass-card p-6 rounded-xl hover:scale-105 transition-transform duration-300">
-              <Database className="w-12 h-12 text-plasma-orange mx-auto mb-4" />
-              <h3 className="font-orbitron text-xl font-bold mb-2">Research Database</h3>
+            <motion.div 
+              className="glass-card-enhanced p-6 rounded-xl hover-lift hover-glow transition-all duration-300"
+              whileHover={{ scale: 1.05, rotateY: -5 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <motion.div
+                whileHover={{ rotate: 360 }}
+                transition={{ duration: 0.6 }}
+              >
+                <Database className="w-12 h-12 text-plasma-orange mx-auto mb-4" />
+              </motion.div>
+              <h3 className="font-orbitron text-xl font-bold mb-2 gradient-text">Research Database</h3>
               <p className="text-gray-300 text-sm">
                 Explore thousands of NASA bioscience publications and research papers
               </p>
-            </div>
+            </motion.div>
 
-            <div className="glass-card p-6 rounded-xl hover:scale-105 transition-transform duration-300">
-              <Zap className="w-12 h-12 text-white mx-auto mb-4" />
-              <h3 className="font-orbitron text-xl font-bold mb-2">Interactive Insights</h3>
+            <motion.div 
+              className="glass-card-enhanced p-6 rounded-xl hover-lift hover-glow transition-all duration-300"
+              whileHover={{ scale: 1.05, rotateY: 5 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <motion.div
+                whileHover={{ rotate: 360 }}
+                transition={{ duration: 0.6 }}
+              >
+                <Zap className="w-12 h-12 text-white mx-auto mb-4" />
+              </motion.div>
+              <h3 className="font-orbitron text-xl font-bold mb-2 gradient-text">Interactive Insights</h3>
               <p className="text-gray-300 text-sm">
                 Visualize relationships between missions, organisms, and discoveries
               </p>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>

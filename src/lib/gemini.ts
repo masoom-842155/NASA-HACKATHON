@@ -1,6 +1,8 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import { env } from '@/env';
 
-const genAI = new GoogleGenerativeAI(process.env.NEXT_PUBLIC_GEMINI_API_KEY || '');
+// Use server-side environment variable for API key (more secure)
+const genAI = new GoogleGenerativeAI(env.GEMINI_API_KEY);
 
 export interface BioscienceSummary {
   title: string;
@@ -15,7 +17,12 @@ export interface BioscienceSummary {
 
 export async function analyzeBioscienceAbstract(abstract: string): Promise<BioscienceSummary> {
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+    // Validate API key exists
+    if (!env.GEMINI_API_KEY) {
+      throw new Error('GEMINI_API_KEY is not configured');
+    }
+    
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
     
     const prompt = `
 You are an expert in space biosciences and AI research analysis.
@@ -86,7 +93,12 @@ Output only valid JSON, no additional text.
 
 export async function generateResearchInsights(publication: any): Promise<string> {
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+    // Validate API key exists
+    if (!env.GEMINI_API_KEY) {
+      throw new Error('GEMINI_API_KEY is not configured');
+    }
+    
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
     
     const prompt = `
 Analyze this NASA bioscience publication and provide detailed insights:

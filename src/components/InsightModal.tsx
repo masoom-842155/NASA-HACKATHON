@@ -42,12 +42,17 @@ export default function InsightModal({ isOpen, onClose, publication }: InsightMo
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="sticky top-0 glass-card border-b border-white/10 p-6 rounded-t-2xl">
+            <div className="sticky top-0 glass-card-enhanced border-b border-white/10 p-6 rounded-t-2xl">
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2">
-                    <Brain className="w-6 h-6 text-nasa-blue" />
-                    <span className="font-orbitron text-lg font-bold text-nasa-blue">AI Insights</span>
+                    <motion.div
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                    >
+                      <Brain className="w-6 h-6 text-nasa-blue" />
+                    </motion.div>
+                    <span className="font-orbitron text-lg font-bold gradient-text-nasa">AI Insights</span>
                   </div>
                   <h1 className="font-orbitron text-2xl font-bold mb-2">{publication.title}</h1>
                   <div className="flex items-center gap-4 text-sm text-gray-400">
@@ -81,11 +86,16 @@ export default function InsightModal({ isOpen, onClose, publication }: InsightMo
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
-                className="glass-card p-6 rounded-xl nasa-glow"
+                className="glass-card-enhanced p-6 rounded-xl nasa-glow hover-lift"
               >
                 <div className="flex items-center gap-2 mb-4">
-                  <Zap className="w-5 h-5 text-plasma-orange" />
-                  <h2 className="font-orbitron text-xl font-bold">AI-Generated Summary</h2>
+                  <motion.div
+                    animate={{ scale: [1, 1.2, 1] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >
+                    <Zap className="w-5 h-5 text-plasma-orange" />
+                  </motion.div>
+                  <h2 className="font-orbitron text-xl font-bold gradient-text">AI-Generated Summary</h2>
                 </div>
                 <p className="text-gray-300 leading-relaxed mb-4">
                   {publication.summary}
@@ -101,9 +111,9 @@ export default function InsightModal({ isOpen, onClose, publication }: InsightMo
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="glass-card p-6 rounded-xl"
+                className="glass-card-enhanced p-6 rounded-xl hover-lift"
               >
-                <h2 className="font-orbitron text-xl font-bold mb-4">Key Findings</h2>
+                <h2 className="font-orbitron text-xl font-bold mb-4 gradient-text">Key Findings</h2>
                 <div className="space-y-3">
                   <div className="flex items-start gap-3">
                     <div className="w-2 h-2 bg-nasa-blue rounded-full mt-2 flex-shrink-0"></div>
@@ -131,9 +141,9 @@ export default function InsightModal({ isOpen, onClose, publication }: InsightMo
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="glass-card p-6 rounded-xl"
+                className="glass-card-enhanced p-6 rounded-xl hover-lift"
               >
-                <h2 className="font-orbitron text-xl font-bold mb-4">Research Tags</h2>
+                <h2 className="font-orbitron text-xl font-bold mb-4 gradient-text">Research Tags</h2>
                 <div className="flex flex-wrap gap-2">
                   {publication.tags.map((tag, index) => (
                     <span
@@ -152,9 +162,9 @@ export default function InsightModal({ isOpen, onClose, publication }: InsightMo
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="glass-card p-6 rounded-xl"
+                className="glass-card-enhanced p-6 rounded-xl hover-lift"
               >
-                <h2 className="font-orbitron text-xl font-bold mb-4">Related Research</h2>
+                <h2 className="font-orbitron text-xl font-bold mb-4 gradient-text">Related Research</h2>
                 <div className="space-y-3">
                   <div className="flex items-center justify-between p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer">
                     <div>
@@ -175,7 +185,7 @@ export default function InsightModal({ isOpen, onClose, publication }: InsightMo
             </div>
 
             {/* Footer */}
-            <div className="sticky bottom-0 glass-card border-t border-white/10 p-6 rounded-b-2xl">
+            <div className="sticky bottom-0 glass-card-enhanced border-t border-white/10 p-6 rounded-b-2xl">
               <div className="flex items-center justify-between">
                 <div className="text-sm text-gray-400">
                   Powered by Gemini AI • NASA Bioscience Database

@@ -56,12 +56,17 @@ export default function SidebarFilters({ filters, onFiltersChange, publications 
     <motion.div
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
-      className="glass-card p-6 rounded-xl"
+      className="glass-card-enhanced p-6 rounded-xl hover-lift"
     >
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-2">
-          <Filter className="w-5 h-5 text-nasa-blue" />
-          <h2 className="font-orbitron text-lg font-bold">Filters</h2>
+          <motion.div
+            whileHover={{ rotate: 15 }}
+            transition={{ duration: 0.2 }}
+          >
+            <Filter className="w-5 h-5 text-nasa-blue" />
+          </motion.div>
+          <h2 className="font-orbitron text-lg font-bold gradient-text">Filters</h2>
         </div>
         {hasActiveFilters && (
           <button
@@ -83,11 +88,14 @@ export default function SidebarFilters({ filters, onFiltersChange, publications 
         <select
           value={filters.mission}
           onChange={(e) => handleFilterChange('mission', e.target.value)}
-          className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-nasa-blue"
+          className="w-full px-3 py-2 bg-jet-black/50 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-nasa-blue focus:border-nasa-blue transition-all duration-300 hover:bg-jet-black/70 hover:border-white/30"
+          style={{
+            colorScheme: 'dark'
+          }}
         >
-          <option value="">All missions</option>
+          <option value="" className="bg-jet-black text-white">All missions</option>
           {missions.map(mission => (
-            <option key={mission} value={mission}>{mission}</option>
+            <option key={mission} value={mission} className="bg-jet-black text-white">{mission}</option>
           ))}
         </select>
       </div>
@@ -101,11 +109,14 @@ export default function SidebarFilters({ filters, onFiltersChange, publications 
         <select
           value={filters.organism}
           onChange={(e) => handleFilterChange('organism', e.target.value)}
-          className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-nasa-blue"
+          className="w-full px-3 py-2 bg-jet-black/50 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-nasa-blue focus:border-nasa-blue transition-all duration-300 hover:bg-jet-black/70 hover:border-white/30"
+          style={{
+            colorScheme: 'dark'
+          }}
         >
-          <option value="">All organisms</option>
+          <option value="" className="bg-jet-black text-white">All organisms</option>
           {organisms.map(organism => (
-            <option key={organism} value={organism}>{organism}</option>
+            <option key={organism} value={organism} className="bg-jet-black text-white">{organism}</option>
           ))}
         </select>
       </div>
@@ -119,11 +130,14 @@ export default function SidebarFilters({ filters, onFiltersChange, publications 
         <select
           value={filters.year}
           onChange={(e) => handleFilterChange('year', e.target.value)}
-          className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-nasa-blue"
+          className="w-full px-3 py-2 bg-jet-black/50 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-nasa-blue focus:border-nasa-blue transition-all duration-300 hover:bg-jet-black/70 hover:border-white/30"
+          style={{
+            colorScheme: 'dark'
+          }}
         >
-          <option value="">All years</option>
+          <option value="" className="bg-jet-black text-white">All years</option>
           {years.map(year => (
-            <option key={year} value={year.toString()}>{year}</option>
+            <option key={year} value={year.toString()} className="bg-jet-black text-white">{year}</option>
           ))}
         </select>
       </div>
@@ -134,9 +148,13 @@ export default function SidebarFilters({ filters, onFiltersChange, publications 
           <Tag className="w-4 h-4" />
           Tags
         </label>
-        <div className="space-y-2 max-h-40 overflow-y-auto">
+        <div className="space-y-2 max-h-40 overflow-y-auto custom-scrollbar">
           {allTags.map(tag => (
-            <label key={tag} className="flex items-center gap-2 text-sm cursor-pointer">
+            <motion.label 
+              key={tag} 
+              className="flex items-center gap-2 text-sm cursor-pointer hover:bg-white/5 p-2 rounded-lg transition-all duration-200"
+              whileHover={{ x: 4 }}
+            >
               <input
                 type="checkbox"
                 checked={filters.tags.includes(tag)}
@@ -147,10 +165,10 @@ export default function SidebarFilters({ filters, onFiltersChange, publications 
                     handleFilterChange('tags', filters.tags.filter(t => t !== tag));
                   }
                 }}
-                className="w-4 h-4 text-nasa-blue bg-white/5 border-white/10 rounded focus:ring-nasa-blue"
+                className="w-4 h-4 text-nasa-blue bg-white/5 border-white/10 rounded focus:ring-nasa-blue focus-ring transition-all duration-300"
               />
               <span className="text-gray-300">{tag}</span>
-            </label>
+            </motion.label>
           ))}
         </div>
       </div>

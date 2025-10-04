@@ -70,6 +70,7 @@ src/
 - Node.js 18+ 
 - npm or yarn
 - Google Gemini API key
+- Clerk account for authentication
 
 ### Installation
 
@@ -86,9 +87,26 @@ npm install
 
 3. Set up environment variables:
 ```bash
-# Create .env.local file
+# Option 1: Use the setup script (recommended)
+npm run setup-env
+
+# Option 2: Manual setup
+cp env.template .env.local
+
+# Edit .env.local with your actual API keys
+# Required variables:
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_your_clerk_publishable_key_here
+CLERK_SECRET_KEY=sk_test_your_clerk_secret_key_here
 NEXT_PUBLIC_GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_API_KEY=your_gemini_api_key_here
 ```
+
+**Environment Variables Setup:**
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`: Your Clerk publishable key (starts with `pk_`)
+- `CLERK_SECRET_KEY`: Your Clerk secret key (starts with `sk_`)
+- `NEXT_PUBLIC_GEMINI_API_KEY`: Your Google Gemini API key
+- `GEMINI_API_KEY`: Your Google Gemini API key (server-side)
+- Optional Clerk URLs for custom routing
 
 4. Run the development server:
 ```bash
@@ -96,6 +114,50 @@ npm run dev
 ```
 
 5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## 🔧 Environment Management
+
+The application uses T3 Env for robust environment variable management:
+
+- **Type Safety**: All environment variables are typed with Zod schemas
+- **Runtime Validation**: Variables are validated at startup
+- **Better DX**: IntelliSense and autocomplete for env vars
+- **Error Handling**: Clear error messages for missing/invalid variables
+- **Build-time Checks**: Prevents deployment with invalid configuration
+
+### T3 Env Configuration:
+```typescript
+// src/env.js - Centralized environment variable management
+export const env = createEnv({
+  server: {
+    CLERK_SECRET_KEY: z.string().min(1),
+    GEMINI_API_KEY: z.string().min(1),
+  },
+  client: {
+    NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: z.string().min(1),
+    NEXT_PUBLIC_GEMINI_API_KEY: z.string().min(1),
+    // ... other client variables
+  },
+  runtimeEnv: {
+    // Manual destructuring for edge runtime compatibility
+  }
+});
+```
+
+## 🔐 Authentication
+
+The application uses Clerk for secure user authentication with the following features:
+
+- **Secure Sign-in/Sign-up**: Modern authentication with social providers
+- **Protected Routes**: Dashboard and profile pages require authentication
+- **User Management**: Complete user profile management
+- **Session Management**: Secure session handling
+- **NASA-themed UI**: Custom styled authentication components
+
+### Authentication Flow:
+1. **Public Access**: Landing page, about page, and knowledge graph are publicly accessible
+2. **Protected Access**: Dashboard and profile require authentication
+3. **User Experience**: Personalized welcome messages and user-specific content
 
 ## 🧠 Gemini AI Integration
 
@@ -129,26 +191,41 @@ Please extract and return the following information in JSON format:
 ### 🏠 Landing Page (`/`)
 - Hero section with NASA Space Apps 2025 branding
 - Feature showcase with animated cards
-- Call-to-action buttons for main sections
+- Dynamic call-to-action buttons based on authentication status
+- Personalized welcome messages for signed-in users
 - Animated starfield background
 
-### 📊 Dashboard (`/dashboard`)
+### 📊 Dashboard (`/dashboard`) - **Protected**
 - Research publication grid with filtering
 - Advanced search capabilities
 - Sidebar filters for missions, organisms, years, and tags
 - AI-powered insights modal
+- Requires authentication to access
 
 ### 🕸️ Knowledge Graph (`/knowledge-graph`)
 - Interactive network visualization
 - Node relationships between publications, missions, and organisms
 - Hover tooltips and selection interactions
 - Graph statistics and legend
+- Publicly accessible
+
+### 👤 Profile (`/profile`) - **Protected**
+- User profile management with Clerk
+- Mission statistics and achievements
+- Account settings and preferences
+- Requires authentication to access
+
+### 🔐 Authentication Pages
+- **Sign In (`/sign-in`)**: NASA-themed sign-in page
+- **Sign Up (`/sign-up`)**: Registration with benefits overview
+- Custom styled Clerk components with space theme
 
 ### ℹ️ About (`/about`)
 - Project mission and NASA Space Apps context
 - Technology stack overview
 - Credits and acknowledgments
 - Links to NASA resources
+- Publicly accessible
 
 ### 🚨 Error Pages
 - "Lost in Space" themed 404 page
@@ -195,6 +272,16 @@ The application is optimized for deployment on Vercel:
 
 ### Environment Variables:
 - `NEXT_PUBLIC_GEMINI_API_KEY`: Your Google Gemini API key
+- `GEMINI_API_KEY`: Your Google Gemini API key (server-side)
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`: Your Clerk publishable key
+- `CLERK_SECRET_KEY`: Your Clerk secret key
+- Optional Clerk URLs for custom routing
+
+**T3 Env Benefits:**
+- ✅ Type-safe environment variables
+- ✅ Runtime validation
+- ✅ Better error messages
+- ✅ Automatic validation on build
 
 ## 🤝 Contributing
 
