@@ -6,7 +6,7 @@ import { useToast } from './ToastProvider';
 
 export default function UserInitializer() {
   const { isSignedIn, user, isLoaded } = useUser();
-  const [isInitializing, setIsInitializing] = useState(false);
+  const [, setIsInitializing] = useState(false);
   const [hasInitialized, setHasInitialized] = useState(false);
   const { showToast } = useToast();
 

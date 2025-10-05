@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Settings, User, Bell, Shield, Palette, Keyboard, Database, Download } from 'lucide-react';
+import { Settings as SettingsIcon, User, Bell, Shield, Palette, Keyboard, Database, Download } from 'lucide-react';
 import { useToast } from '@/components/ToastProvider';
 import ProgressBar from '@/components/ProgressBar';
 
@@ -16,7 +16,7 @@ export default function Settings() {
   });
   const [theme, setTheme] = useState('dark');
   const [language, setLanguage] = useState('en');
-  const [dataUsage, setDataUsage] = useState(75);
+  const [dataUsage] = useState(75);
   const { showToast } = useToast();
 
   const tabs = [
@@ -54,7 +54,7 @@ export default function Settings() {
       >
         <div className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex items-center gap-3">
-            <Settings className="w-8 h-8 text-nasa-blue" />
+            <SettingsIcon className="w-8 h-8 text-nasa-blue" />
             <h1 className="font-orbitron text-3xl font-bold gradient-text">Settings</h1>
           </div>
           <p className="text-gray-300 mt-2">

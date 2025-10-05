@@ -36,7 +36,12 @@ export async function POST(request: NextRequest) {
       console.log('✅ User found in database:', dbUser.id);
       
       // Update user info if it has changed
-      const updateData: any = {};
+      const updateData: {
+        email?: string;
+        firstName?: string;
+        lastName?: string;
+        imageUrl?: string;
+      } = {};
       if (email && email !== dbUser.email) updateData.email = email;
       if (firstName && firstName !== dbUser.firstName) updateData.firstName = firstName;
       if (lastName && lastName !== dbUser.lastName) updateData.lastName = lastName;

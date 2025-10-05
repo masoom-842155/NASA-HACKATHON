@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Rocket, Menu, X, Database, Network, Info, User, LogOut, Search } from 'lucide-react';
+import { Rocket, Menu, X, Database, Network, Info, User, Search } from 'lucide-react';
 import { UserButton, SignInButton, useUser } from '@clerk/nextjs';
 import KeyboardShortcuts from './KeyboardShortcuts';
 import { useToast } from './ToastProvider';

@@ -99,7 +99,7 @@ export default function NotFound() {
             <span className="text-nasa-blue">Space?</span>
           </h1>
           <p className="text-xl text-gray-300 mb-6 max-w-2xl mx-auto">
-            Houston, we have a problem! The page you're looking for seems to have 
+            Houston, we have a problem! The page you&apos;re looking for seems to have 
             drifted off into the cosmic void.
           </p>
         </motion.div>
@@ -165,7 +165,7 @@ export default function NotFound() {
           <h3 className="font-orbitron text-lg font-bold mb-4 text-nasa-blue">Space Fact</h3>
           <p className="text-gray-300 text-sm">
             Did you know? The International Space Station travels at approximately 17,500 mph, 
-            completing an orbit around Earth every 90 minutes. That's faster than a speeding bullet!
+            completing an orbit around Earth every 90 minutes. That&apos;s faster than a speeding bullet!
           </p>
         </motion.div>
       </div>

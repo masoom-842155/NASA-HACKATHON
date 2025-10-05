@@ -91,7 +91,7 @@ Output only valid JSON, no additional text.
   }
 }
 
-export async function generateResearchInsights(publication: any): Promise<string> {
+export async function generateResearchInsights(publication: Record<string, unknown>): Promise<string> {
   try {
     // Validate API key exists
     if (!env.GEMINI_API_KEY) {

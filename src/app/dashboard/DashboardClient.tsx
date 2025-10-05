@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Search, Filter, Database, Brain, TrendingUp, Users, Calendar, Settings, Download, Share2 } from 'lucide-react';
+import { Search, Filter, Database, Brain, Download, Share2 } from 'lucide-react';
 import DashboardCard from '@/components/DashboardCard';
 import SidebarFilters from '@/components/SidebarFilters';
 import InsightModal from '@/components/InsightModal';

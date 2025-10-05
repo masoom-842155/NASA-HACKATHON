@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, Bot, User, Loader2, X, Move, Minimize2, Maximize2 } from 'lucide-react';
 import { useToast } from './ToastProvider';
@@ -11,15 +11,24 @@ interface Message {
   type: 'user' | 'bot';
   content: string;
   timestamp: Date;
-  data?: any;
+  data?: Record<string, unknown>;
   visualizations?: VisualizationData[];
 }
 
 interface VisualizationData {
   type: 'chart' | 'graph' | 'table' | 'image';
   title: string;
-  data: any;
-  config?: any;
+  data: {
+    labels: string[];
+    datasets: {
+      label: string;
+      data: number[];
+      backgroundColor?: string | string[];
+      borderColor?: string | string[];
+      borderWidth?: number;
+    }[];
+  };
+  config?: Record<string, unknown>;
 }
 
 interface Position {
@@ -77,7 +86,7 @@ export default function DraggableAIBot() {
     });
   };
 
-  const handleMouseMove = (e: MouseEvent) => {
+  const handleMouseMove = useCallback((e: MouseEvent) => {
     if (!isDragging) return;
     
     const newX = e.clientX - dragOffset.x;
@@ -97,7 +106,7 @@ export default function DraggableAIBot() {
     if (typeof window !== 'undefined') {
       localStorage.setItem('draggable-bot-position', JSON.stringify(newPosition));
     }
-  };
+  }, [isDragging, dragOffset]);
 
   const handleMouseUp = () => {
     setIsDragging(false);
@@ -113,7 +122,7 @@ export default function DraggableAIBot() {
         document.removeEventListener('mouseup', handleMouseUp);
       };
     }
-  }, [isDragging, dragOffset]);
+  }, [isDragging, dragOffset, handleMouseMove]);
 
   const handleSend = async () => {
     if (!input.trim() || isLoading) return;
@@ -316,7 +325,7 @@ export default function DraggableAIBot() {
                                         </div>
                                       ) : (
                                         <DataVisualization
-                                          type={viz.type as any}
+                                          type={viz.type as 'line' | 'bar' | 'pie' | 'scatter' | 'area'}
                                           title={viz.title}
                                           data={viz.data}
                                           config={viz.config}

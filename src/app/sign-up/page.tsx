@@ -88,7 +88,7 @@ export default function SignUpPage() {
           transition={{ delay: 0.4 }}
           className="mt-8 space-y-4"
         >
-          <h3 className="font-orbitron text-lg font-bold text-center mb-4">What you'll get access to:</h3>
+          <h3 className="font-orbitron text-lg font-bold text-center mb-4">What you&apos;ll get access to:</h3>
           <div className="grid grid-cols-2 gap-4">
             <div className="flex items-center gap-2 text-sm text-gray-300">
               <Brain className="w-4 h-4 text-nasa-blue" />

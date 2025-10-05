@@ -35,12 +35,12 @@ export default function About() {
             </div>
             <p className="text-lg text-gray-300 leading-relaxed mb-6">
               The NASA AI Bioscience Explorer is a cutting-edge platform that leverages artificial intelligence 
-              to unlock the vast potential of NASA's bioscience research data. Our mission is to make space 
+              to unlock the vast potential of NASA&apos;s bioscience research data. Our mission is to make space 
               biology research accessible, understandable, and actionable for the next generation of space 
               explorers.
             </p>
             <p className="text-gray-300 leading-relaxed">
-              By combining NASA's extensive bioscience database with Google's Gemini AI, we're creating 
+              By combining NASA&apos;s extensive bioscience database with Google&apos;s Gemini AI, we&apos;re creating 
               intelligent summaries, visualizations, and insights that help researchers, students, and space 
               enthusiasts understand the complex relationships between space biology and human exploration.
             </p>
@@ -107,7 +107,7 @@ export default function About() {
               <h2 className="font-orbitron text-3xl font-bold">NASA Space Apps 2025</h2>
             </div>
             <p className="text-lg text-gray-300 leading-relaxed mb-6">
-              This project was developed for NASA Space Apps 2025, the world's largest annual hackathon. 
+              This project was developed for NASA Space Apps 2025, the world&apos;s largest annual hackathon. 
               Space Apps brings together coders, scientists, designers, storytellers, makers, builders, 
               and technologists to solve real-world problems on Earth and in space.
             </p>

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Filter, X, Calendar, Tag, Rocket, Dna, Brain } from 'lucide-react';
+import { Search, Filter, X, Calendar, Tag, Rocket, Dna } from 'lucide-react';
 
 interface SearchFilters {
   query: string;

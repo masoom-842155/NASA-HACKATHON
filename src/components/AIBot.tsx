@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, Bot, User, Loader2, Sparkles, Database, BarChart3, TrendingUp } from 'lucide-react';
+import { Send, Bot, User, Loader2, BarChart3 } from 'lucide-react';
 import { useToast } from './ToastProvider';
 import DataVisualization from './DataVisualization';
 
@@ -11,15 +11,24 @@ interface Message {
   type: 'user' | 'bot';
   content: string;
   timestamp: Date;
-  data?: any;
+  data?: Record<string, unknown>;
   visualizations?: VisualizationData[];
 }
 
 interface VisualizationData {
   type: 'chart' | 'graph' | 'table' | 'image';
   title: string;
-  data: any;
-  config?: any;
+  data: {
+    labels: string[];
+    datasets: {
+      label: string;
+      data: number[];
+      backgroundColor?: string | string[];
+      borderColor?: string | string[];
+      borderWidth?: number;
+    }[];
+  };
+  config?: Record<string, unknown>;
 }
 
 interface AIBotProps {
@@ -174,7 +183,7 @@ export default function AIBot({ className = '' }: AIBotProps) {
                             </div>
                           ) : (
                             <DataVisualization
-                              type={viz.type as any}
+                              type={viz.type as 'line' | 'bar' | 'pie' | 'scatter' | 'area'}
                               title={viz.title}
                               data={viz.data}
                               config={viz.config}

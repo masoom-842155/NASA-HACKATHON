@@ -10,7 +10,7 @@ interface ChartData {
     label: string;
     data: number[];
     backgroundColor?: string | string[];
-    borderColor?: string;
+    borderColor?: string | string[];
     borderWidth?: number;
   }[];
 }
@@ -19,7 +19,7 @@ interface VisualizationProps {
   type: 'line' | 'bar' | 'pie' | 'scatter' | 'area';
   title: string;
   data: ChartData;
-  config?: any;
+  config?: Record<string, unknown>;
   className?: string;
 }
 
@@ -27,7 +27,7 @@ export default function DataVisualization({
   type, 
   title, 
   data, 
-  config = {}, 
+  config = {} as Record<string, unknown>, // eslint-disable-line @typescript-eslint/no-unused-vars 
   className = '' 
 }: VisualizationProps) {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -75,8 +75,8 @@ export default function DataVisualization({
 
     // Simple chart rendering (in a real app, you'd use Chart.js, D3, or similar)
     const maxValue = Math.max(...data.datasets[0].data);
-    const minValue = Math.min(...data.datasets[0].data);
-    const range = maxValue - minValue;
+    // const minValue = Math.min(...data.datasets[0].data); // Unused variable
+    // const range = maxValue - minValue; // Unused variable
 
     return (
       <div className="space-y-4">
@@ -170,7 +170,7 @@ export default function DataVisualization({
                 <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
                   {data.datasets[0].data.map((value, index) => {
                     const total = data.datasets[0].data.reduce((sum, val) => sum + val, 0);
-                    const percentage = (value / total) * 100;
+                    // const percentage = (value / total) * 100; // Unused variable
                     const angle = (value / total) * 360;
                     const cumulativeAngle = data.datasets[0].data.slice(0, index).reduce((sum, val) => sum + (val / total) * 360, 0);
                     
@@ -208,7 +208,12 @@ export default function DataVisualization({
                 ))}
                 
                 {/* Scatter points */}
-                {data.datasets[0].data.map((point: any, index: number) => (
+                {type === 'scatter' && Array.isArray(data.datasets[0].data) && 
+                 data.datasets[0].data.length > 0 && 
+                 typeof data.datasets[0].data[0] === 'object' && 
+                 'x' in data.datasets[0].data[0] && 
+                 'y' in data.datasets[0].data[0] &&
+                 (data.datasets[0].data as unknown as { x: number; y: number }[]).map((point: { x: number; y: number }, index: number) => (
                   <circle
                     key={index}
                     cx={point.x * 4}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { User } from '@prisma/client';
+import Image from 'next/image';
 
 interface UserProfileProps {
   userId?: string;
@@ -98,10 +99,12 @@ export default function UserProfile({ userId }: UserProfileProps) {
     <div className="bg-white shadow rounded-lg p-6">
       <div className="flex items-center space-x-4">
         {user.imageUrl && (
-          <img
+          <Image
             className="h-16 w-16 rounded-full"
             src={user.imageUrl}
             alt={`${user.firstName} ${user.lastName}`}
+            width={64}
+            height={64}
           />
         )}
         <div>

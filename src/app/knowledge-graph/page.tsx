@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
-import { Network, Brain, Database, Rocket, Dna, Calendar, Tag } from 'lucide-react';
+import { Network, Brain, Database, Rocket, Dna, Calendar } from 'lucide-react';
 
 interface Node {
   id: string;

@@ -83,11 +83,11 @@ export default function Home() {
           >
             {isSignedIn ? (
               <>
-                <Link href="/dashboard" className="nasa-button group">
+                <Link href="/dashboard" className="nasa-button group flex gap-2">
                   <Database className="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform" />
                   Explore Publications
                 </Link>
-                <Link href="/knowledge-graph" className="nasa-button-secondary group">
+                <Link href="/knowledge-graph" className="nasa-button-secondary group flex gap-2">
                   <Brain className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
                   Knowledge Graph
                 </Link>

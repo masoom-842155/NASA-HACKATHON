@@ -77,7 +77,7 @@ export async function POST(request: NextRequest) {
     }
 
     let response = '';
-    let visualizations = [];
+    const visualizations = [];
 
     // Try to use Gemini API first
     try {
@@ -473,60 +473,6 @@ Please ask me anything about NASA and space exploration!`,
   }
 }
 
-function generateSampleData(chartType: string) {
-  switch (chartType) {
-    case 'line':
-      return {
-        labels: ['2020', '2021', '2022', '2023', '2024'],
-        datasets: [{
-          label: 'NASA Missions Launched',
-          data: [12, 15, 18, 22, 25],
-          borderColor: '#0B3D91',
-          backgroundColor: '#0B3D91'
-        }]
-      };
-    case 'bar':
-      return {
-        labels: ['Mars', 'Moon', 'ISS', 'Deep Space', 'Earth Science'],
-        datasets: [{
-          label: 'Research Publications',
-          data: [45, 38, 52, 28, 67],
-          backgroundColor: ['#0B3D91', '#E03C31', '#4CAF50', '#FF9800', '#9C27B0']
-        }]
-      };
-    case 'pie':
-      return {
-        labels: ['Space Biology', 'Physics', 'Engineering', 'Astronomy', 'Other'],
-        datasets: [{
-          data: [30, 25, 20, 15, 10],
-          backgroundColor: ['#0B3D91', '#E03C31', '#4CAF50', '#FF9800', '#9C27B0']
-        }]
-      };
-    case 'scatter':
-      return {
-        datasets: [{
-          label: 'Mission Duration vs Success Rate',
-          data: [
-            { x: 30, y: 85 },
-            { x: 60, y: 92 },
-            { x: 90, y: 88 },
-            { x: 120, y: 95 },
-            { x: 180, y: 90 }
-          ],
-          backgroundColor: '#0B3D91'
-        }]
-      };
-    default:
-      return {
-        labels: ['Data Point 1', 'Data Point 2', 'Data Point 3'],
-        datasets: [{
-          label: 'Sample Data',
-          data: [10, 20, 30],
-          backgroundColor: '#0B3D91'
-        }]
-      };
-  }
-}
 
 function getVisualizationConfig(chartType: string) {
   return {

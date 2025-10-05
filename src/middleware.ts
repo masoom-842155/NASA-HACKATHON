@@ -1,6 +1,5 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 import { NextResponse } from 'next/server';
-import { UserService } from '@/lib/user-service';
 
 // Define public routes that don't require authentication
 const isPublicRoute = createRouteMatcher([
